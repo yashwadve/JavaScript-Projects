@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- Top state simulator bar (visual only, no JS wired up) -->
+    <div class="simulator-bar">
+      <div class="simulator-label">
+        <span class="simulator-icon">☰</span>
+        Interactive State Simulator:
+      </div>
+      <div class="simulator-buttons">
+        <button class="sim-btn active" id="btn-active">Active Weather</button>
+        <button class="sim-btn" id="btn-empty">Empty State</button>
+        <button class="sim-btn" id="btn-loading">Loading Skeleton</button>
+        <button class="sim-btn" id="btn-error">Error State</button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">☀️ Premium Minimal Widget</div>
+      <h1 class="brand">AuraWeather</h1>
+      <p class="tagline">Calm, clear, and elegant weather tracking</p>
+
+      <form class="search-form" id="search-form">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="city-input"
+          class="search-input"
+          placeholder="Enter city name (e.g. Kyoto, Vancouver...)"
+        >
+        <button type="submit" class="search-btn" id="search-btn">Search</button>
+      </form>
+      <p class="input-error" id="input-error"></p>
+    </header>
+
+    <!-- Monitored locations section -->
+    <section class="locations">
+      <div class="locations-header">
+        <div class="locations-title">
+          <span class="globe-icon">🌐</span>
+          <span>MONITORED LOCATIONS</span>
+        </div>
+        <div class="locations-count" id="locations-count">0 cities active</div>
+      </div>
+
+      <div class="cards-grid" id="cards-grid">
+          <!-- rendered by JavaScript -->
+      </div>
+
+      <!-- Empty state (hidden by default) -->
+      <div class="empty-state" id="empty-state" hidden>
+        <p>No cities yet. Search above to start tracking a location.</p>
+      </div>
+
+      <!-- Loading skeleton (hidden by default) -->
+      <div class="cards-grid" id="loading-grid" hidden>
+        <div class="weather-card skeleton-card"></div>
+      </div>
+
+      <!-- Error state (hidden by default) -->
+      <div class="error-state" id="error-state" hidden>
+        <p>Couldn't load weather data. Check the city name and try again.</p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p class="footer-note">ⓘ Weather data auto-refreshes every 15 minutes</p>
+      <p class="footer-copy">AuraWeather © 2025 • Designed Minimal</p>
+    </footer>
+
+  </div>
+<script type="module" src="script.js"></script>
+</body>
+</html>

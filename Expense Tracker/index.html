@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="header-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="6" width="18" height="13" rx="2" stroke="white" stroke-width="1.8" />
+                        <path d="M3 10H21" stroke="white" stroke-width="1.8" />
+                        <path d="M7 3H17" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>Expense Tracker</h1>
+                    <p>Keep your daily spending simple, organized, and beautifully tracked.</p>
+                </div>
+            </div>
+
+            <div class="total-card">
+                <div class="total-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 20V10" stroke="#5b5bf6" stroke-width="2" stroke-linecap="round" />
+                        <path d="M10 20V4" stroke="#5b5bf6" stroke-width="2" stroke-linecap="round" />
+                        <path d="M16 20V14" stroke="#5b5bf6" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="total-text">
+                    <span class="total-label">TOTAL SPENT</span>
+                    <span class="total-amount" id="totalSpent">&#8377;0</span>
+                </div>
+            </div>
+        </header>
+
+        <hr class="divider">
+
+        <!-- Main content -->
+        <main class="main-grid">
+
+            <!-- Add expense form -->
+            <section class="card form-card">
+                <h2 class="section-title"><span class="plus-icon">+</span> Add New Expense</h2>
+
+                <form id="expenseForm" novalidate>
+                    <div class="form-group">
+                        <label for="category">CATEGORY</label>
+                        <div class="select-wrapper">
+                            <select id="category" name="category" required>
+                                <option value="" disabled selected hidden>Select a category</option>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <svg class="select-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 6H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <path d="M8 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <path d="M8 18H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <circle cx="4" cy="6" r="1" fill="currentColor" />
+                                <circle cx="4" cy="12" r="1" fill="currentColor" />
+                                <circle cx="4" cy="18" r="1" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <span class="error-message" id="categoryError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">AMOUNT</label>
+                        <div class="amount-wrapper">
+                            <span class="rupee-sign">&#8377;</span>
+                            <input type="text" id="amount" name="amount" placeholder="500" autocomplete="off">
+                        </div>
+                        <span class="error-message" id="amountError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">DATE</label>
+                        <input type="date" id="date" name="date">
+                        <span class="error-message" id="dateError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-add">
+                        <span class="plus-icon">+</span> Add Expense
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right column -->
+            <section class="right-column">
+
+                <div class="search-filter-row">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+                            <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" />
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search expenses..." autocomplete="off">
+                    </div>
+
+                    <div class="select-wrapper filter-wrapper">
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <svg class="select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 6H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="M6 12H18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="M9 18H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="card transactions-card">
+                    <div class="transactions-header">
+                        <h2 class="section-title">Recent Transactions</h2>
+                        <span class="expense-count" id="expenseCount">0 expenses</span>
+                    </div>
+
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>CATEGORY</th>
+                                <th>AMOUNT</th>
+                                <th>DATE</th>
+                                <th class="action-col">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsBody">
+                            <!-- Rows rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Category breakdown -->
+        <section class="breakdown-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#5b5bf6" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="#5b5bf6" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="#5b5bf6" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                Category Breakdown
+            </h2>
+
+            <div class="breakdown-grid" id="breakdownGrid">
+                <div class="breakdown-card" data-category="Food">
+                    <span class="breakdown-label">Food</span>
+                    <span class="breakdown-amount">₹0</span>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill food" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="breakdown-card" data-category="Travel">
+                    <span class="breakdown-label">Travel</span>
+                    <span class="breakdown-amount">₹0</span>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill food" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="breakdown-card" data-category="Bills">
+                    <span class="breakdown-label">Bills</span>
+                    <span class="breakdown-amount">₹0</span>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill food" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="breakdown-card" data-category="Shopping">
+                    <span class="breakdown-label">Shopping</span>
+                    <span class="breakdown-amount">₹0</span>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill food" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="breakdown-card" data-category="Entertainment">
+                    <span class="breakdown-label">Entertainment</span>
+                    <span class="breakdown-amount">₹0</span>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill food" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="breakdown-card" data-category="Other">
+                    <span class="breakdown-label">Other</span>
+                    <span class="breakdown-amount">₹0</span>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill food" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+
+    <script type="module" src="script.js"></script>
+
+
+</body>
+
+</html>

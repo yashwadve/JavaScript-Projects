@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Guessing Game</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar"></div>
+
+    <div class="card-inner">
+
+      <div class="badge-wrap">
+        <span class="badge">
+            <i class="fa-solid fa-bolt"></i> 
+            MINIMALIST PUZZLE</span>
+      </div>
+
+      <h1 class="title">Number Guessing Game</h1>
+      <p class="subtitle">
+        Guess the number between <span class="accent">1</span> and
+        <span class="accent">100</span>.
+      </p>
+
+      <div class="range-box">
+        <div class="range-header">
+          <span class="range-label"><i class="fa-solid fa-arrow-right"></i> Range</span>
+          <span class="range-value">1 – 100</span>
+        </div>
+
+        <div class="slider-track">
+          <div class="slider-fill"></div>
+          <div class="slider-handle"></div>
+        </div>
+
+        <div class="range-footer">
+          <span>1</span>
+          <span class="range-footer-guess">Your Guess (42)</span>
+          <span>100</span>
+        </div>
+      
+    </div>
+      <label class="input-label" for="guess-input"><i class="fa-solid fa-pen"></i> Enter your guess</label>
+
+      <div class="input-row">
+        <div class="input-wrap">
+          <span class="hash">#</span>
+          <input type="number" id="guess-input" value="">
+        </div>
+        <button class="submit-btn">✓ Submit Guess</button>
+      </div>
+
+      <div class="feedback-box">
+        <span class="feedback-icon">!</span>
+        <div class="feedback-text">
+          <p class="feedback-title">Too low!</p>
+          <p class="feedback-desc">Try a higher number. The secret number is larger than 42.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="footer-row">
+        <div class="attempts">
+          <span class="attempts-icon"><i class="fa-solid fa-bars"></i></span>
+          <div>
+            <p class="attempts-label">Attempts</p>
+            <p class="attempts-value">3 / 10</p>
+          </div>
+        </div>
+
+        <button class="reset-btn">⟳ Reset Game</button>
+      </div>
+
+    </div>
+  </div>
+<script type="module" src="script.js"></script>
+</body>
+</html>

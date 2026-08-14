@@ -1,0 +1,393 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #f6f7fb;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.top-bar {
+  height: 6px;
+  background: linear-gradient(90deg, #6366f1, #f59e0b, #10b981);
+}
+
+.card-inner {
+  padding: 36px 40px 32px;
+}
+
+/* Badge */
+.badge-wrap {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.badge {
+  display: inline-block;
+  background: #eef0fd;
+  color: #6366f1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* In won state */
+.badge.is-won {
+  background: #d3f5e6;
+  color: #10a165;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e2130;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 16px;
+  color: #4b5063;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.accent {
+  color: #6366f1;
+  font-weight: 700;
+}
+
+/* Range box */
+.range-box {
+  border: 1px solid #e6e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+
+.range-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.range-label {
+  color: #1e2130;
+  font-weight: 600;
+}
+
+.range-value {
+  color: #1e2130;
+  font-weight: 700;
+}
+
+.slider-track {
+  position: relative;
+  height: 6px;
+  background: #e6e8f5;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  background: #d8dcf7;
+  border-radius: 999px;
+}
+
+.slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 35%;
+  width: 16px;
+  height: 16px;
+  background: #6366f1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.5);
+}
+
+/* In won state */
+.slider-handle.is-won {
+  background: #34d399;
+  box-shadow: 0 2px 6px rgba(52, 211, 153, 0.5);
+}
+
+.range-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #6b7080;
+}
+
+.range-footer-guess {
+  color: #6366f1;
+  font-weight: 700;
+}
+
+/* In won state */
+.range-footer-guess.is-won {
+  color: #10a165;
+}
+
+/* Input */
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e2130;
+  margin-bottom: 12px;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3f4f8;
+  border: 1px solid #e6e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.hash {
+  color: #9297a8;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.input-wrap input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e2130;
+  width: 100%;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #6366f1;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #5457e0;
+}
+
+/* In won state */
+.input-wrap input:disabled {
+  color: #9297a8;
+  cursor: not-allowed;
+}
+
+.submit-btn:disabled {
+  background: #e6e8f0;
+  color: #9297a8;
+  cursor: not-allowed;
+}
+
+.submit-btn:disabled:hover {
+  background: #e6e8f0;
+}
+
+/* Feedback */
+.feedback-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fdf3e0;
+  border: 1px solid #f6e2b5;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.feedback-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7c948;
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+.feedback-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e2130;
+  margin-bottom: 4px;
+}
+
+.feedback-desc {
+  font-size: 14px;
+  color: #5c6072;
+}
+
+/* In won state */
+.feedback-box.success {
+  background: #e3faf0;
+  border-color: #b7ecd3;
+}
+
+.feedback-icon.success {
+  background: #10a165;
+}
+
+.feedback-box.failure{
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+}
+
+.feedback-icon.failure{
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid #eceef4;
+  margin-bottom: 20px;
+}
+
+/* Footer */
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.attempts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.attempts-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef0fd;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+/* In Won State */
+.attempts-icon.is-won i {
+  background: #10a165;
+  color: #ffffff;
+}
+
+.attempts-label {
+  font-size: 13px;
+  color: #6b7080;
+}
+
+.attempts-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e2130;
+}
+
+.reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e6f7ef;
+  color: #10a165;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: #d5f1e3;
+}
+
+/* In Won State */
+.reset-btn.is-won {
+  background: #10a165;
+  color: #ffffff;
+}
+
+.reset-btn.is-won:hover {
+  background: #0e8f59;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card-inner {
+    padding: 28px 22px 24px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .submit-btn {
+    padding: 14px;
+  }
+}

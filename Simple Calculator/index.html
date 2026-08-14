@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Top bar -->
+    <div class="titlebar">
+      <div class="traffic-lights">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-blue"></span>
+      </div>
+
+      <button class="dark-mode-toggle">
+        <span class="moon-icon">☽</span>
+        <span class="mode-text">Dark Mode</span>
+      </button>
+    </div>
+
+    <!-- Calculator -->
+    <div class="calculator">
+
+      <div class="display">
+        <span id="display-value">0</span>
+      </div>
+
+      <div class="keypad">
+        <button class="key key-clear">C</button>
+        <button class="key key-function backspace-btn">&#9003;</button>
+        <button class="key key-function percent-btn">%</button>
+        <button class="key key-operator">&divide;</button>
+
+        <button class="key key-number">7</button>
+        <button class="key key-number">8</button>
+        <button class="key key-number">9</button>
+        <button class="key key-operator">&times;</button>
+
+        <button class="key key-number">4</button>
+        <button class="key key-number">5</button>
+        <button class="key key-number">6</button>
+        <button class="key key-operator">&minus;</button>
+
+        <button class="key key-number">1</button>
+        <button class="key key-number">2</button>
+        <button class="key key-number">3</button>
+        <button class="key key-operator">+</button>
+
+        <button class="key key-number">.</button>
+        <button class="key key-number key-zero">0</button>
+        <button class="key key-equals">=</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
